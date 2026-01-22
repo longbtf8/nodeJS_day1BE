@@ -1,14 +1,13 @@
-const http = require("node:http");
+import http from "node:http";
 const data = {
   tasks: [
     { id: 1, title: "Nau Com", isCompleted: false },
     { id: 2, title: "Quet Nha", isCompleted: false },
   ],
 };
-const allowOrigin = process.env.CLIENT_URL || [
-  "http://localhost:5173",
-  "https://longbtf8.github.io",
-];
+const envOrigin = process.env.CLIENT_URL ? [process.env.CLIENT_URL] : [];
+const defaultOrigins = ["http://localhost:5173", "https://longbtf8.github.io"];
+const allowOrigin = [...envOrigin, ...defaultOrigins];
 const server = http.createServer((req, res) => {
   const rqOrigin = req.headers.origin;
   const validOrigin = allowOrigin.find((_origin) => _origin === rqOrigin);
